@@ -5,6 +5,10 @@
 #define __USE_GNU 1 /* stupid hack for dladdr on linux */
 #include <dlfcn.h>
 
+#if defined(__APPLE__)
+#include <CoreFoundation/CoreFoundation.h>
+#endif
+
 void *Plat_Dlopen(const char *filename)
 {
 	return dlopen(filename, RTLD_NOW);

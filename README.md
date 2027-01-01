@@ -72,6 +72,7 @@ Model config files can be reloaded with the `studio_config_flush` command.
 | cl_bobstyle | 0 for default bob, 1 for old style bob and 2 for CS:GO style bob. |
 | cl_rollangle | Viewmodel roll angle. |
 | cl_rollspeed | Viewmodel roll speed. |
+| elight_fix | Prevents e.g. ejected shells from moving unkeyed elights. 1 enables the fix, 0 keeps the original behaviour. |
 | fov_horplus | Enables Hor+ scaling for FOV. Fixes the FOV when playing with aspect ratios other than 4:3. |
 | fov_lerp | FOV interpolation time in seconds. |
 | lookat | Inspects the weapon if the animation is present. |

@@ -203,6 +203,23 @@ static void Hk_StudioSetupModel(int bodypart, void **ppbodypart, void **ppsubmod
 	entity->curstate.body = oldbody;
 }
 
+static cvar_t *elight_fix;
+
+static void Hk_StudioEntityLight(alight_t *lighting)
+{
+	cl_entity_t *entity = IEngineStudio.GetCurrentEntity();
+	if (entity->index == 0 && elight_fix->value)
+	{
+		entity->index = -1;
+		IEngineStudio.StudioEntityLight(lighting);
+		entity->index = 0;
+	}
+	else
+	{
+		IEngineStudio.StudioEntityLight(lighting);
+	}
+}
+
 int Hk_GetStudioModelInterface(int version,
 		r_studio_interface_t **ppinterface,
 		engine_studio_api_t *pstudio)
@@ -228,8 +245,12 @@ int Hk_GetStudioModelInterface(int version,
 	/* let the renderer tap in before us */
 	Render_Initialize(pstudio, ppinterface);
 
+	/* not the ideal location, but ok */
+	elight_fix = gEngfuncs.pfnRegisterVariable("elight_fix", "1", FCVAR_ARCHIVE);
+
 	memcpy(&IEngineStudio, pstudio, sizeof(engine_studio_api_t));
 	pstudio->StudioSetupModel = Hk_StudioSetupModel;
+	pstudio->StudioEntityLight = Hk_StudioEntityLight;
 
 	/* give to client */
 	result = cl_funcs.pStudioInterface(version, ppinterface, pstudio);
